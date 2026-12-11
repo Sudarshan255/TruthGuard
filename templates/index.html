@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TruthGuard analyses news text using machine learning to identify potentially misleading information.">
+    <title>TruthGuard | AI News Verification</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            
+<a href="/" class="brand-logo">
+    <svg class="logo-icon"
+         viewBox="0 0 64 64"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-label="TruthGuard logo"
+         role="img">
+
+        <defs>
+            <linearGradient id="shieldGradient"
+                x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+        </defs>
+
+        <path
+            d="M32 4 L54 13 V29 C54 43 45 54 32 60
+               C19 54 10 43 10 29 V13 Z"
+            fill="url(#shieldGradient)"/>
+
+        <path
+            d="M32 10 L48 17 V29 C48 40 42 48 32 53
+               C22 48 16 40 16 29 V17 Z"
+            fill="#11172B"/>
+
+        <path
+            d="M22 31 L29 38 L43 23"
+            fill="none"
+            stroke="#38BDF8"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+        <circle cx="32" cy="17" r="2" fill="#A78BFA"/>
+        <circle cx="44" cy="43" r="2" fill="#A78BFA"/>
+
+    </svg>
+
+    <span class="brand-name">
+        Truth<span>Guard</span>
+    </span>
+</a>
+
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="#about">About</a>
+            </div>
+
+            <button type="button"
+                    onclick="document.getElementById('newsText').focus()">
+                Verify News
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="badge">
+                AI POWERED TEXT ANALYSIS
+            </span>
+
+            <h1>
+                Don't Believe Everything.<br>
+                <span>Verify Before You Share.</span>
+            </h1>
+
+            <p>
+                Analyse news text using machine learning
+                to identify potentially misleading information.
+            </p>
+
+            <div class="stats">
+                <div>
+                    <h2>AI</h2>
+                    <p>Powered Analysis</p>
+                </div>
+
+                <div>
+                    <h2>3</h2>
+                    <p>Prediction Outcomes</p>
+                </div>
+
+                <div>
+                    <h2>24/7</h2>
+                    <p>Accessible Platform</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="verify-section" id="verify">
+
+        <h2>Verify Your News</h2>
+
+        <p>
+            Paste a news headline, statement or article below.
+        </p>
+
+        <div class="verify-container">
+
+            <div class="verify-card">
+
+                <h3>Text Verification</h3>
+
+                <p>
+                    Enter news content for machine-learning analysis.
+                </p>
+
+                <textarea
+                    id="newsText"
+                    placeholder="Paste your news content here..."
+                    maxlength="10000"
+                    aria-label="News text to analyse"
+                ></textarea>
+
+                <button type="button" onclick="verifyText()">
+                    Analyse News
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+
+    </section>
+
+    <footer id="about">
+
+        <h3>TruthGuard</h3>
+
+        <p>
+            Helping people identify potentially misleading
+            information through machine learning.
+        </p>
+
+        <p>
+            V1 supports text-based analysis only.
+        </p>
+
+        <p>
+            &copy; 2026 TruthGuard. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TruthGuard demonstration analytics dashboard.">
+    <title>TruthGuard | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <nav class="navbar">
+        <div class="logo">TruthGuard</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/#about">About</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <h1>Analytics Dashboard</h1>
+                <p>Explore a demonstration of news classification analytics.</p>
+            </div>
+
+            <a href="/" class="dashboard-button">Verify News</a>
+        </div>
+
+        <div class="demo-notice">
+            DEMO MODE: All statistics, charts and activity below are
+            illustrative sample data. They are not actual user analyses.
+        </div>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <span>Sample Analyses</span>
+                <h2>1,250</h2>
+                <p>Illustrative data</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Potentially Fake</span>
+                <h2>420</h2>
+                <p>Illustrative data</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Likely Real</span>
+                <h2>680</h2>
+                <p>Illustrative data</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Uncertain</span>
+                <h2>150</h2>
+                <p>Illustrative data</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="chart-card">
+                <h3>Sample Verification Overview</h3>
+                <canvas id="verificationChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Sample News Classification</h3>
+                <canvas id="classificationChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="history-card">
+
+            <h3>Sample Recent Activity</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>News Article</th>
+                        <th>Category</th>
+                        <th>Sample Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Sample news headline 1</td>
+                        <td>Politics</td>
+                        <td class="fake">Likely Fake</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample news headline 2</td>
+                        <td>Technology</td>
+                        <td class="real">Likely Real</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample news headline 3</td>
+                        <td>Health</td>
+                        <td class="pending">Uncertain</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

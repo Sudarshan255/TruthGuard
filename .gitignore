@@ -1,0 +1,46 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dataset files
+dataset/raw/
+dataset/processed/
+
+# Generated evaluation reports
+reports/*.csv
+
+# Old models and backups
+models/backup/
+models/*.joblib
+!models/truthguard_char_lr_candidate.joblib
+
+# Project backups
+backup_v1/
+archive_v1/
+*_backup.py
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
